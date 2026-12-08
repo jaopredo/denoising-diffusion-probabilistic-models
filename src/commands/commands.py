@@ -191,8 +191,6 @@ class GenerateCommand(Command):
     def execute(self, *args: Any, **kwargs: Any):
         logger.info(f"Executing generate command with arguments: args {args}, kwargs {kwargs}")
 
-        cfg_train = self.config.training
-
         model = DiffusionModel()
 
         # Implement the generation logic here
