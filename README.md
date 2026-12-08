@@ -2,8 +2,9 @@
 
 This repository brings an implementation of the [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) paper. The idea behind it is that you have your image $x_0$ and add independent standart gaussian noise over and over:
 $$
-    x_i = \sqrt{1-\beta_i} x_{i-1} + \sqrt{beta_i} \epsilon         \\
-
+    x_i = \sqrt{1-\beta_i} x_{i-1} + \sqrt{beta_i} \epsilon
+$$
+$$
     \epsilon \sim \mathcal{N}(0,1)
 $$
 The model then understands how the transition between noised images works and learns **how to remove noise from the noised images**. After it is trained, we then sample $x_T \sim \mathcal{N}(0,1)$ and even though it didn't came from any image, the models removes the noise based on what it learned from previous samples of the dataset and returns a brand new generated sample
